@@ -1,0 +1,20 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:      #FFFFFF;
+  --cream:   #F2EDE3;
+  --dark:    #141414;
+  --ink:     #1A1A1A;
+  --ink-muted: rgba(26,26,26,0.5);
+  --white:   #FFFFFF;
+  --bordo:   #8D2645;
+
+  --font-d: 'Bebas Neue', sans-serif;
+  --font-b: 'Cabinet Grotesk', sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-b);
+}
