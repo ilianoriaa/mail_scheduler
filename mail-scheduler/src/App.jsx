@@ -1,8 +1,8 @@
 import Navbar from './components/Navbar/Navbar'
 import Hero from './components/Hero/Hero'
 import HowItWorks from './components/HowItWorks/HowItWorks'
-import WhyUs from './components/WhyUs/WhyUs'
 import Video from './components/Video/Video'
+import WhyUs from './components/WhyUs/WhyUs'
 import Mails from './components/Mails/Mails'
 import Pricing from './components/Pricing/Pricing'
 import Reviews from './components/Reviews/Reviews'
@@ -17,8 +17,8 @@ export default function App() {
       <Navbar />
        <Hero />
        <HowItWorks />
+       <Video/>
        <WhyUs />
-        <Video/>
        <Mails />
        <Pricing />
        <Reviews />

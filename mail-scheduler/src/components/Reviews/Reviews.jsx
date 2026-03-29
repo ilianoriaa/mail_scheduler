@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useRef, useState, useEffect } from 'react'
 import './Reviews.css'
 
 const reviews = [
@@ -69,37 +69,124 @@ const reviews = [
 ]
 
 export default function Reviews() {
-  const [paused, setPaused]         = useState(false)
+  const [paused, setPaused] = useState(false)
   const [activeCard, setActiveCard] = useState(null)
-  const leaveTimer = useRef(null)
+  const [isMobile, setIsMobile] = useState(false)
+  const [isBlocked, setIsBlocked] = useState(false)
+  const closeTimerRef = useRef(null)
+  const blockTimerRef = useRef(null)
+
+  // Определяем мобильное устройство
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth <= 768)
+    }
+    
+    checkMobile()
+    window.addEventListener('resize', checkMobile)
+    
+    return () => window.removeEventListener('resize', checkMobile)
+  }, [])
+
+  const closeReview = () => {
+   
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current)
+    }
+    
+    setPaused(false)
+    setActiveCard(null)
+    
+  
+    setIsBlocked(true)
+    
+  
+    if (blockTimerRef.current) {
+      clearTimeout(blockTimerRef.current)
+    }
+    
+   
+    blockTimerRef.current = setTimeout(() => {
+      setIsBlocked(false)
+    }, 1000)
+  }
 
   const handleCardEnter = (review) => {
-
-    clearTimeout(leaveTimer.current)
+    if (isMobile) return
+    
+    
+    if (activeCard || isBlocked) return
+    
+  
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current)
+    }
+    
+    
     setPaused(true)
     setActiveCard(review)
   }
 
-  const handleLeave = () => {
-  leaveTimer.current = setTimeout(() => {
-    setPaused(false)
-    setActiveCard(null)
-  }, 100)
-}
+  const handleCardLeave = () => {
+    if (isMobile) return
+    if (!activeCard) return
+    
+  
+    closeTimerRef.current = setTimeout(() => {
+      closeReview()
+    }, 150)
+  }
 
-const handleOverlayEnter = () => {
-  clearTimeout(leaveTimer.current)
-}
+  const handleCardClick = (review) => {
+    if (!isMobile) return
+    
+    if (activeCard?.name === review.name) {
+      
+      closeReview()
+    } else {
+      if (isBlocked) return
+      
+     
+      setPaused(true)
+      setActiveCard(review)
+    }
+  }
 
-const handleOverlayLeave = () => {
-  clearTimeout(leaveTimer.current)
-  setPaused(false)
-  setActiveCard(null)
-}
+  const handleOverlayEnter = () => {
+    if (isMobile) return
+    
+    
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current)
+    }
+  }
+
+  const handleOverlayLeave = () => {
+    if (isMobile) return
+    if (!activeCard) return
+    
+    
+    closeTimerRef.current = setTimeout(() => {
+      closeReview()
+    }, 150)
+  }
+
+  const handleOverlayClick = (e) => {
+    if (isMobile && e.target === e.currentTarget) {
+      closeReview()
+    }
+  }
+
+  
+  useEffect(() => {
+    return () => {
+      if (closeTimerRef.current) clearTimeout(closeTimerRef.current)
+      if (blockTimerRef.current) clearTimeout(blockTimerRef.current)
+    }
+  }, [])
 
   return (
     <section className="reviews" id="reviews">
-
       <div className="reviews-header">
         <span className="reviews-tag">REVIEWS</span>
         <h2 className="reviews-title">What our users<br/>are saying</h2>
@@ -110,9 +197,10 @@ const handleOverlayLeave = () => {
           {[...reviews, ...reviews].map((r, i) => (
             <div
               key={i}
-              className={`review-card ${activeCard?.name === r.name ? 'hidden' : ''}`}
+              className={`review-card ${activeCard?.name === r.name ? 'active' : ''} ${isBlocked ? 'blocked' : ''}`}
               onMouseEnter={() => handleCardEnter(r)}
-              onMouseLeave={handleLeave}
+              onMouseLeave={handleCardLeave}
+              onClick={() => handleCardClick(r)}
             >
               <div className="review-avatar-wrap">
                 <div className="review-avatar" style={{ background: r.color }}>
@@ -140,8 +228,19 @@ const handleOverlayLeave = () => {
           className="review-overlay"
           onMouseEnter={handleOverlayEnter}
           onMouseLeave={handleOverlayLeave}
+          onClick={handleOverlayClick}
         >
           <div className="review-big-card">
+            <button 
+              className="review-close-btn"
+              onClick={(e) => {
+                e.stopPropagation()
+                closeReview()
+              }}
+              aria-label="Close review"
+            >
+              ×
+            </button>
             <div className="review-big-avatar-wrap">
               <div
                 className="review-big-avatar"
@@ -163,7 +262,6 @@ const handleOverlayLeave = () => {
           </div>
         </div>
       )}
-
     </section>
   )
 }

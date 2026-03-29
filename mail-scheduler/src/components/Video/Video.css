@@ -2,12 +2,15 @@
   background: var(--dark);
   padding: 150px 56px;
   position: relative;
+  width: 100%;
+  clear: both; 
+  margin: 0; 
 }
 
 .htu::before {
   content: '';
   position: absolute;
-  top: -10px;
+  top: 1100px;
   right: -220px;
   width: 1400px;
   height: 700px;
@@ -32,12 +35,14 @@
   margin-bottom: 80px;
   position: relative;
   z-index: 1;
+  width: 100%;
 }
 
 .htu-body {
   position: relative;
   z-index: 1;
   max-width: 1600px;
+  width: 100%;
   margin-left: 600px;
 }
 
@@ -72,6 +77,20 @@
   height: 48px;
 }
 
+@media (max-width: 1200px) {
+  .htu {
+    padding: 120px 40px;
+  }
+  
+  .htu-body {
+    margin-left: 300px;
+  }
+  
+  .htu-title {
+    margin-bottom: 60px;
+  }
+}
+
 @media (max-width: 768px) {
   .htu {
     padding: 80px 24px;
@@ -80,6 +99,16 @@
   .htu-title {
     font-size: clamp(48px, 12vw, 72px);
     margin-bottom: 48px;
+    text-align: center;
+  }
+  
+  .htu-body {
+    margin-left: 0;
+    width: 100%;
+  }
+  
+  .htu-video-placeholder {
+    width: 100%;
   }
   
   .htu-video-placeholder span {
@@ -89,5 +118,16 @@
   .htu-play-icon {
     width: 36px;
     height: 36px;
+  }
+}
+
+@media (max-width: 480px) {
+  .htu {
+    padding: 60px 16px;
+  }
+  
+  .htu-title {
+    font-size: clamp(36px, 10vw, 48px);
+    margin-bottom: 32px;
   }
 }
