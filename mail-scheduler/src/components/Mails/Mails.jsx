@@ -13,7 +13,7 @@ const providers = [
     color: '#EA4335'
   },
   {
-    name: 'Outlook',
+    name: 'Proton',
     icon: (
       <svg viewBox="0 0 24 24" fill="none">
         <rect x="2" y="4" width="13" height="16" rx="2" fill="white" fillOpacity="0.15" stroke="white" strokeWidth="1"/>
@@ -34,7 +34,7 @@ const providers = [
     color: '#3693F3'
   },
   {
-    name: 'Yahoo',
+    name: 'Sendgrid',
     icon: (
       <svg viewBox="0 0 24 24" fill="none">
         <path d="M3 5l5 7-5 7h3l3.5-5 3.5 5h3l-5-7 5-7h-3L9 10.5 5.5 5H3z" fill="white" fillOpacity="0.9"/>
@@ -42,26 +42,26 @@ const providers = [
     ),
     color: '#6001D2'
   },
-  {
-    name: 'Yandex',
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none">
-        <circle cx="12" cy="12" r="9" stroke="white" strokeWidth="1" fill="white" fillOpacity="0.1"/>
-        <path d="M13.5 5H11c-2 0-3.5 1.5-3.5 3.5S9 12 11 12H13.5V19h2V5h-2z" fill="white" fillOpacity="0.9"/>
-      </svg>
-    ),
-    color: '#FC3F1D'
-  },
-  {
-    name: 'Mail.ru',
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none">
-        <path d="M3 8a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8z" fill="white" fillOpacity="0.1" stroke="white" strokeWidth="1"/>
-        <path d="M3 8l9 6 9-6" stroke="white" strokeWidth="1.5" strokeLinecap="round"/>
-      </svg>
-    ),
-    color: '#005FF9'
-  },
+  // {
+  //   name: 'Yandex',
+  //   icon: (
+  //     <svg viewBox="0 0 24 24" fill="none">
+  //       <circle cx="12" cy="12" r="9" stroke="white" strokeWidth="1" fill="white" fillOpacity="0.1"/>
+  //       <path d="M13.5 5H11c-2 0-3.5 1.5-3.5 3.5S9 12 11 12H13.5V19h2V5h-2z" fill="white" fillOpacity="0.9"/>
+  //     </svg>
+  //   ),
+  //   color: '#FC3F1D'
+  // },
+  // {
+  //   name: 'Mail.ru',
+  //   icon: (
+  //     <svg viewBox="0 0 24 24" fill="none">
+  //       <path d="M3 8a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8z" fill="white" fillOpacity="0.1" stroke="white" strokeWidth="1"/>
+  //       <path d="M3 8l9 6 9-6" stroke="white" strokeWidth="1.5" strokeLinecap="round"/>
+  //     </svg>
+  //   ),
+  //   color: '#005FF9'
+  // },
 ]
 
 export default function Providers() {

@@ -84,7 +84,7 @@ export default function FAQ() {
 
       <div className="providers-header">
         <span className="providers-tag">FAQ</span>
-        <h2 className="providers-title">READY TO LAND<br/>IN INBOX?</h2>
+        <h2 className="providers-title">STILL HAVE QUESTIONS?</h2>
       </div>
 
       <div className="faq-container">
