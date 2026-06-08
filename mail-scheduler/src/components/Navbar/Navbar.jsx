@@ -1,10 +1,10 @@
-import './Navbar.css'
+import styles from './Navbar.module.css'
 
 export default function Navbar() {
   return (
-    <nav className="navbar">
-      <a href="/" className="navbar-logo">MAIL SCHEDULER</a>
-      <button className="navbar-login">Login</button>
+    <nav className={styles.navbar}>
+      <a className={styles['navbar-logo']} href="#">MAIL SCHEDULER</a>
+      <button className={styles['navbar-login']}>Login</button>
     </nav>
   )
 }

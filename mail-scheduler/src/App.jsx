@@ -10,21 +10,20 @@ import CallToAction from './components/CallToAction/CallToAction'
 import FAQ from './components/FAQ/FAQ'
 import Footer from './components/Footer/Footer'
 
-
 export default function App() {
   return (
-    <div>
+    <>
       <Navbar />
-       <Hero />
-       <HowItWorks />
-       <Video/>
-       <WhyUs />
-       <Mails />
-       <Pricing />
-       <Reviews />
-       <CallToAction />
-       <FAQ />
-       <Footer />
-    </div>
+      <Hero />
+      <HowItWorks />
+      <Video />
+      <WhyUs />
+      <Mails />
+      <Pricing />
+      <Reviews />
+      <CallToAction />
+      <FAQ />
+      <Footer />
+    </>
   )
 }

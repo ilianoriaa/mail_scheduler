@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import './Pricing.css'
+import styles from './Pricing.module.css'
 
 const types = ['Normal', 'ESP', 'IMAP']
 
@@ -124,7 +124,6 @@ const packages = [
   },
 ]
 
-
 const charts = {
   Normal: {
     increasing: {
@@ -182,17 +181,17 @@ export default function Pricing() {
   const chartKey = `${activeType}-${activePattern}-${activeVolume}`
 
   return (
-    <section className="pricing" id="pricing">
-
-      <div className="pricing-hero">
-        <h2 className="pricing-big-title">Pricing</h2>
+    <section className={styles.pricing} id="pricing">
+      <div className={styles['pricing-hero']}>
+        {}
+        <h2 className={styles['pricing-big-title']}>Pricing</h2>
       </div>
 
-      <div className="pricing-types">
+      <div className={styles['pricing-types']}>
         {types.map(t => (
           <button
             key={t}
-            className={`pricing-type-btn ${activeType === t ? 'active' : ''}`}
+            className={`${styles['pricing-type-btn']} ${activeType === t ? styles.active : ''}`}
             onClick={() => setActiveType(t)}
           >
             {t}
@@ -200,101 +199,97 @@ export default function Pricing() {
         ))}
       </div>
 
-      <div className="pricing-volumes">
+      <div className={styles['pricing-volumes']}>
         {packages.map(p => (
           <button
             key={p.volume}
-            className={`pricing-vol-btn ${activeVolume === p.volume ? 'active' : ''}`}
+            className={`${styles['pricing-vol-btn']} ${activeVolume === p.volume ? styles.active : ''}`}
             onClick={() => setActiveVolume(p.volume)}
           >
-            {p.popular && <span className="pricing-popular">Popular</span>}
-            <span className="pricing-vol-num">{p.volume.toLocaleString()}</span>
-            <span className="pricing-vol-label">emails/mo</span>
+            {p.popular && <span className={styles['pricing-popular']}>Popular</span>}
+            <span className={styles['pricing-vol-num']}>{p.volume.toLocaleString()}</span>
+            <span className={styles['pricing-vol-label']}>emails/mo</span>
           </button>
         ))}
       </div>
 
-      <div className="pricing-card">
-
-        <div className="pricing-left">
-          <div className="pricing-price">
-            <span className="pricing-amount">{price}</span>
-            <span className="pricing-period">/mo</span>
+      <div className={styles['pricing-card']}>
+        <div className={styles['pricing-left']}>
+          <div className={styles['pricing-price']}>
+            <span className={styles['pricing-amount']}>{price}</span>
+            <span className={styles['pricing-period']}>/mo</span>
           </div>
 
-          <div className="pricing-features">
-            <p className="pricing-features-title">With this package you get:</p>
+          <div className={styles['pricing-features']}>
+            <span className={styles['pricing-features-title']}>With this package you get:</span>
             <ul>
               {features.map(f => (
                 <li key={f}>
-                  <span className="pricing-check">✓</span>
+                  <span className={styles['pricing-check']}>✓</span>
                   {f}
                 </li>
               ))}
             </ul>
           </div>
 
-          <button className="pricing-cta">Get started →</button>
+          <button className={styles['pricing-cta']}>Get started →</button>
         </div>
 
-        <div className="pricing-right">
-          <p className="pricing-pattern-label">Sending pattern</p>
-
-          <div className="pricing-patterns">
-            {['increasing', 'noisy'].map(p => (
+        <div className={styles['pricing-right']}>
+          <span className={styles['pricing-pattern-label']}>Sending pattern</span>
+          <div className={styles['pricing-patterns']}>
+            {['increasing', 'noisy'].map(pat => (
               <button
-                key={p}
-                className={`pricing-pattern-btn ${activePattern === p ? 'active' : ''}`}
-                onClick={() => setActivePattern(p)}
+                key={pat}
+                className={`${styles['pricing-pattern-btn']} ${activePattern === pat ? styles.active : ''}`}
+                onClick={() => setActivePattern(pat)}
               >
-                <span className="pricing-pattern-dot" />
-                <span>{p}</span>
-                <span className="pricing-pattern-meta">
-                  {activeVolume.toLocaleString()} / 30d
+                <span className={styles['pricing-pattern-dot']}></span>
+                {pat}
+                <span className={styles['pricing-pattern-meta']}>
+                  {pat === 'increasing' ? '↗ gradual' : '〜 random'}
                 </span>
               </button>
             ))}
           </div>
 
-          <div className="pricing-chart">
-            <p className="pricing-chart-label">
-              Projected sending volume — 30 days
-            </p>
-            <svg
-              key={chartKey}
-              viewBox="0 0 450 100"
-              className="pricing-chart-svg"
-            >
+          <div className={styles['pricing-chart']}>
+            <span className={styles['pricing-chart-label']}>Email volume over 30 days</span>
+            <svg key={chartKey} className={styles['pricing-chart-svg']} viewBox="0 0 450 100" fill="none">
               <defs>
-                <linearGradient id="cg" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#8D2645" stopOpacity="0.3"/>
-                  <stop offset="100%" stopColor="#8D2645" stopOpacity="0"/>
+                <linearGradient id="lineGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="rgba(141,38,69,0.4)"/>
+                  <stop offset="100%" stopColor="rgba(141,38,69,0)"/>
                 </linearGradient>
               </defs>
+              {[20, 40, 60, 80].map(y => (
+                <line key={y} x1="20" y1={y} x2="430" y2={y} stroke="rgba(255,255,255,0.04)" strokeWidth="1"/>
+              ))}
               <path
-                d={`${chartPath} L 430 100 L 20 100 Z`}
-                fill="url(#cg)"
+                d={chartPath}
+                fill="none"
+                stroke="rgba(141,38,69,0.3)"
+                strokeWidth="20"
+                strokeLinecap="round"
+                opacity="0.5"
               />
               <path
+                className={styles['chart-line']}
                 d={chartPath}
                 fill="none"
                 stroke="#8D2645"
                 strokeWidth="2.5"
                 strokeLinecap="round"
-                strokeLinejoin="round"
-                className="chart-line"
               />
             </svg>
-            <div className="pricing-chart-footer">
+            <div className={styles['pricing-chart-footer']}>
               <span>Day 1</span>
-              <span>{activeVolume.toLocaleString()} emails</span>
+              <span>Day 15</span>
               <span>Day 30</span>
             </div>
           </div>
         </div>
-
       </div>
-
     </section>
   )
 }

@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import './Hero.css'
+import styles from './Hero.module.css'
 
 export default function Hero() {
   const h1Ref = useRef(null)
@@ -7,10 +7,11 @@ export default function Hero() {
   const h3Ref = useRef(null)
 
   useEffect(() => {
+    const visibleClass = styles['visible']
     const els = [h1Ref.current, h2Ref.current, h3Ref.current]
-    setTimeout(() => els[0]?.classList.add('visible'), 100)
-    setTimeout(() => els[1]?.classList.add('visible'), 300)
-    setTimeout(() => els[2]?.classList.add('visible'), 500)
+    setTimeout(() => els[0]?.classList.add(visibleClass), 100)
+    setTimeout(() => els[1]?.classList.add(visibleClass), 300)
+    setTimeout(() => els[2]?.classList.add(visibleClass), 500)
   }, [])
 
   const scrollToPricing = () => {
@@ -18,42 +19,42 @@ export default function Hero() {
   }
 
   return (
-    <section className="hero">
+    <section className={styles.hero}>
 
-      {/* Левая часть  */}
-      <div className="hero-left">
-        <div className="hero-title">
-          <div className="hw-line" ref={h1Ref}>STOP</div>
-          <div className="hw-line" ref={h2Ref}>LANDING</div>
-          <div className="hw-line" ref={h3Ref}>IN SPAM</div>
-        </div>
-        <p className="hero-desc">
+      {/* Левая часть */}
+      <div className={styles['hero-left']}>
+        <h1 className={styles['hero-title']}>
+          <span className={styles['hw-line']} ref={h1Ref}>STOP</span>
+          <span className={styles['hw-line']} ref={h2Ref}>LANDING</span>
+          <span className={styles['hw-line']} ref={h3Ref}>IN SPAM</span>
+        </h1>
+        <p className={styles['hero-desc']}>
           Automatically warm up your domain with natural sending patterns.
           Build sender reputation. Land in inbox.
         </p>
       </div>
 
       {/* Правая часть */}
-      <div className="hero-right">
-
-        {/* Дашборд  */}
-        <img src="/src/assets/dash.png" alt="Dashboard" className="hero-dash" />
-
-        {/* Иконка + кнопка  */}
-        <div className="hero-bottom">
-          <div className="env-wrap">
+      <div className={styles['hero-right']}>
+        <img
+          src="/src/assets/dash.png"
+          alt="Dashboard preview"
+          className={styles['hero-dash']}
+        />
+        <div className={styles['hero-bottom']}>
+          <div className={styles['env-wrap']}>
             <img
               src="https://ssl.gstatic.com/ui/v1/icons/mail/rfr/gmail.ico"
               alt="Gmail"
               style={{ width: '100%', height: 'auto' }}
             />
           </div>
-          <button className="hero-btn" onClick={scrollToPricing}>
+          <button className={styles['hero-btn']} onClick={scrollToPricing}>
             View packages
           </button>
         </div>
-
       </div>
+
     </section>
   )
 }

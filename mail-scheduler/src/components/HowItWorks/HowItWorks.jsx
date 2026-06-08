@@ -1,53 +1,81 @@
-import './HowItWorks.css'
+import { useState, useRef } from 'react'
+import styles from './HowItWorks.module.css'
 
 const steps = [
-  {
-    num: '01',
-    title: 'Connect your mailbox',
-    desc: 'Add Gmail, Outlook, Yahoo via IMAP or connect through SendGrid, Mailgun with your API key. Setup in under 2 minutes.'
+  { 
+    num: '01', 
+    title: 'Connect your mailbox', 
+    desc: 'Add Gmail, Outlook, Yahoo via IMAP or connect through SendGrid, Mailgun with your API key. Setup in under 2 minutes.' 
   },
-  {
-    num: '02',
-    title: 'Choose your pattern',
-    desc: 'Pick increasing or noisy schedule. Set your target volume — 1K, 2K, 5K or 10K emails over 30 days.'
+  { 
+    num: '02', 
+    title: 'Choose your pattern', 
+    desc: 'Pick increasing or noisy schedule. Set your target volume — 1K, 2K, 5K or 10K emails over 30 days.' 
   },
-  {
-    num: '03',
-    title: 'Reputation grows',
-    desc: 'We send and engage with warm-up emails daily. ISPs learn to trust your domain. You land in inbox.'
+  { 
+    num: '03', 
+    title: 'Reputation grows', 
+    desc: 'We send and engage with warm-up emails daily. ISPs learn to trust your domain. You land in inbox.' 
   }
 ]
 
 export default function HowItWorks() {
+  const [activeIdx, setActiveIdx] = useState(0)
+  const containerRef = useRef(null)
+
+  const handleScroll = () => {
+    const container = containerRef.current
+    if (!container) return
+
+    const width = container.offsetWidth
+    const scrollLeft = container.scrollLeft
+    
+    const idx = Math.round(scrollLeft / (width * 0.8)) 
+    if (idx !== activeIdx && idx >= 0 && idx < steps.length) {
+      setActiveIdx(idx)
+    }
+  }
+
+  const scrollToCard = (idx) => {
+    const container = containerRef.current
+    if (!container) return
+    const cardEl = container.children[idx]
+    if (cardEl) {
+      cardEl.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' })
+      setActiveIdx(idx)
+    }
+  }
+
   return (
-    <section className="hiw" id="how">
-
-      <h2 className="hiw-title">How it works</h2>
-
-      <div className="hiw-body">
-
-        <svg className="hiw-curve" viewBox="0 0 1000 120" preserveAspectRatio="none">
-          <path
-            d="M 140 30 C 250 30, 280 90, 400 90 C 520 90, 550 30, 670 30 C 790 30, 820 90, 940 90"
-            fill="none"
-            stroke="#8D2645"
-            strokeWidth="1.5"
-            strokeDasharray="6 4"
-          />
-        </svg>
-
-        <div className="hiw-cards">
+    <section className={styles.hiw} id="how-it-works">
+      <h2 className={styles['hiw-title']}>How it works</h2>
+      <div className={styles['hiw-body']}>
+        <div 
+          className={styles['hiw-cards']} 
+          ref={containerRef}
+          onScroll={handleScroll}
+        >
           {steps.map((step) => (
-            <div className="hiw-card" key={step.num}>
-              <span className="hiw-num">{step.num}</span>
-              <h3 className="hiw-card-title">{step.title}</h3>
-              <p className="hiw-card-desc">{step.desc}</p>
+            <div className={styles['hiw-card']} key={step.num}>
+              <span className={styles['hiw-num']}>{step.num}</span>
+              <h3 className={styles['hiw-card-title']}>{step.title}</h3>
+              <p className={styles['hiw-card-desc']}>{step.desc}</p>
             </div>
           ))}
         </div>
 
+        {/* Точки-индикаторы */}
+        <div className={styles['hiw-dots']}>
+          {steps.map((_, i) => (
+            <button
+              key={i}
+              className={`${styles['hiw-dot']} ${activeIdx === i ? styles.active : ''}`}
+              onClick={() => scrollToCard(i)}
+              aria-label={`Go to slide ${i + 1}`}
+            />
+          ))}
+        </div>
       </div>
-
     </section>
   )
 }

@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import './Mails.css'
+import styles from './Mails.module.css'
 
 const providers = [
   {
@@ -13,7 +13,7 @@ const providers = [
     color: '#EA4335'
   },
   {
-    name: 'Proton',
+    name: 'Outlook',
     icon: (
       <svg viewBox="0 0 24 24" fill="none">
         <rect x="2" y="4" width="13" height="16" rx="2" fill="white" fillOpacity="0.15" stroke="white" strokeWidth="1"/>
@@ -40,28 +40,29 @@ const providers = [
         <path d="M3 5l5 7-5 7h3l3.5-5 3.5 5h3l-5-7 5-7h-3L9 10.5 5.5 5H3z" fill="white" fillOpacity="0.9"/>
       </svg>
     ),
+    color: '#1A82E2'
+  },
+  {
+    name: 'Yahoo',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none">
+        <path d="M3 5l6 8v6h2v-6l6-8h-2.5L12 10 9.5 5H3z" fill="white" fillOpacity="0.9"/>
+        <circle cx="17" cy="17" r="2.5" stroke="white" strokeWidth="1.5"/>
+      </svg>
+    ),
     color: '#6001D2'
   },
-  // {
-  //   name: 'Yandex',
-  //   icon: (
-  //     <svg viewBox="0 0 24 24" fill="none">
-  //       <circle cx="12" cy="12" r="9" stroke="white" strokeWidth="1" fill="white" fillOpacity="0.1"/>
-  //       <path d="M13.5 5H11c-2 0-3.5 1.5-3.5 3.5S9 12 11 12H13.5V19h2V5h-2z" fill="white" fillOpacity="0.9"/>
-  //     </svg>
-  //   ),
-  //   color: '#FC3F1D'
-  // },
-  // {
-  //   name: 'Mail.ru',
-  //   icon: (
-  //     <svg viewBox="0 0 24 24" fill="none">
-  //       <path d="M3 8a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8z" fill="white" fillOpacity="0.1" stroke="white" strokeWidth="1"/>
-  //       <path d="M3 8l9 6 9-6" stroke="white" strokeWidth="1.5" strokeLinecap="round"/>
-  //     </svg>
-  //   ),
-  //   color: '#005FF9'
-  // },
+  {
+    name: 'Mailgun',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="12" r="9" stroke="white" strokeWidth="1.5" fill="white" fillOpacity="0.1"/>
+        <path d="M12 8a4 4 0 100 8 4 4 0 000-8z" stroke="white" strokeWidth="1.5"/>
+        <path d="M16 12h4" stroke="white" strokeWidth="1.5" strokeLinecap="round"/>
+      </svg>
+    ),
+    color: '#F1483C'
+  },
 ]
 
 export default function Providers() {
@@ -73,12 +74,14 @@ export default function Providers() {
       ([entry]) => {
         if (entry.isIntersecting && pathRef.current) {
           const length = pathRef.current.getTotalLength()
-          pathRef.current.style.strokeDasharray = length
-          pathRef.current.style.strokeDashoffset = length
+          pathRef.current.style.strokeDasharray = String(length)
+          pathRef.current.style.strokeDashoffset = String(length)
           requestAnimationFrame(() => {
             requestAnimationFrame(() => {
-              pathRef.current.style.transition = 'stroke-dashoffset 2.5s cubic-bezier(0.4, 0, 0.2, 1)'
-              pathRef.current.style.strokeDashoffset = '0'
+              if (pathRef.current) {
+                pathRef.current.style.transition = 'stroke-dashoffset 2.5s cubic-bezier(0.4, 0, 0.2, 1)'
+                pathRef.current.style.strokeDashoffset = '0'
+              }
             })
           })
         }
@@ -90,17 +93,15 @@ export default function Providers() {
   }, [])
 
   return (
-    <section className="providers" id="providers" ref={sectionRef}>
-
-      <div className="providers-header">
-        <span className="providers-tag">COMPATIBLE WITH</span>
-        <h2 className="providers-title">Works with every<br/>inbox you use</h2>
+    <section className={styles.providers} id="providers" ref={sectionRef}>
+      <div className={styles['providers-header']}>
+        <span className={styles['providers-tag']}>COMPATIBLE WITH</span>
+        <h2 className={styles['providers-title']}>Works with every<br/>inbox you use</h2>
       </div>
 
-      <div className="providers-content">
-
+      <div className={styles['providers-content']}>
         <svg
-          className="providers-ribbon"
+          className={styles['providers-ribbon']}
           viewBox="0 0 1200 400"
           preserveAspectRatio="none"
           xmlns="http://www.w3.org/2000/svg"
@@ -121,22 +122,20 @@ export default function Providers() {
           />
         </svg>
 
-      <div className="providers-grid">
-  {providers.map((p, i) => (
-    <div
-      className={`providers-card ${i % 2 === 0 ? 'card-top' : 'card-bottom'}`}
-      key={p.name}
-    >
-      <div className="providers-icon" style={{ background: p.color }}>
-        {p.icon}
+        <div className={styles['providers-grid']}>
+          {providers.map((p, i) => (
+            <div
+              className={`${styles['providers-card']} ${i % 2 === 0 ? styles['card-top'] : styles['card-bottom']}`}
+              key={p.name}
+            >
+              <div className={styles['providers-icon']} style={{ background: p.color }}>
+                {p.icon}
+              </div>
+              <span className={styles['providers-name']}>{p.name}</span>
+            </div>
+          ))}
+        </div>
       </div>
-      <span className="providers-name">{p.name}</span>
-    </div>
-  ))}
-</div>
-
-      </div>
-
     </section>
   )
 }

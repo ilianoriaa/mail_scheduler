@@ -1,10 +1,12 @@
-import './Footer.css'
+import styles from './Footer.module.css'
 
 export default function Footer() {
   return (
-    <footer className="footer">
-      <span className="footer-logo">MAIL SCHEDULER</span>
-      <span className="footer-copy">© {new Date().getFullYear()} Mail Scheduler. </span>
+    <footer className={styles.footer}>
+      <span className={styles['footer-logo']}>MAIL SCHEDULER</span>
+      <span className={styles['footer-copy']}>
+        © {new Date().getFullYear()} Mail Scheduler. All rights reserved.
+      </span>
     </footer>
   )
 }

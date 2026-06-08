@@ -1,4 +1,4 @@
-import './WhyUs.css'
+import styles from './WhyUs.module.css'
 
 const stats = [
   { num: '98%',  label: 'Inbox placement rate' },
@@ -27,39 +27,39 @@ export default function WhyUs() {
   }
 
   return (
-    <section className="whyus" id="why">
-
-      <div className="whyus-header">
-        <span className="whyus-tag">WHY CHOOSE US</span>
-        <h2 className="whyus-title">Built on proof,<br/>not promises</h2>
+    <section className={styles.whyus} id="why">
+      <div className={styles['whyus-header']}>
+        <span className={styles['whyus-tag']}>WHY CHOOSE US</span>
+        <h2 className={styles['whyus-title']}>Built on proof,<br/>not promises</h2>
       </div>
 
-      <div className="whyus-stats">
+      {}
+      <ul className={styles['whyus-stats']}>
         {stats.map((s) => (
-          <div className="whyus-stat" key={s.num}>
-            <span className="whyus-stat-num">{s.num}</span>
-            <span className="whyus-stat-label">{s.label}</span>
-          </div>
+          <li className={styles['whyus-stat']} key={s.num}>
+            <span className={styles['whyus-stat-num']}>{s.num}</span>
+            <span className={styles['whyus-stat-label']}>{s.label}</span>
+          </li>
         ))}
-      </div>
+      </ul>
 
-      <div className="whyus-box">
-        <div className="whyus-box-grid">
+      <div className={styles['whyus-box']}>
+        {}
+        <ul className={styles['whyus-box-grid']}>
           {features.map((f) => (
-            <div className="whyus-feature" key={f.title}>
-              <h4 className="whyus-feature-title">{f.title}</h4>
-              <p className="whyus-feature-desc">{f.desc}</p>
-            </div>
+            <li className={styles['whyus-feature']} key={f.title}>
+              <h3 className={styles['whyus-feature-title']}>{f.title}</h3>
+              <p className={styles['whyus-feature-desc']}>{f.desc}</p>
+            </li>
           ))}
-        </div>
+        </ul>
 
-        <div className="whyus-box-footer">
-          <button className="whyus-btn" onClick={scrollToFeatures}>
+        <div className={styles['whyus-box-footer']}>
+          <button className={styles['whyus-btn']} onClick={scrollToFeatures}>
             Explore all features →
           </button>
         </div>
       </div>
-
     </section>
   )
 }

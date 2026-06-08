@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import './FAQ.css'
+import styles from './FAQ.module.css'
 
 const faqData = [
   { q: 'What is email warm-up?',    a: 'Email warm-up is the process of gradually increasing sending volume to build sender reputation.' },
@@ -11,27 +11,25 @@ const faqData = [
   { q: 'What if I stop?',           a: 'Your reputation may decrease over time.' },
 ]
 
-// Все стрелки 
 const ARROWS = [
   { id: 1, d: 'M 0 70 Q 0 80 100 62', delay: 0    },
-  { id: 2, d: 'M 0 70 Q 45 70 100 50', delay: 0.7  },
-  { id: 3, d: 'M 0 70 Q 42 10 100 38', delay: 1.4  },
-  { id: 4, d: 'M 0 70 Q 38 48 100 22', delay: 0.4  },
-  { id: 5, d: 'M 0 70 Q 35 35 100 8',  delay: 1.1  },
-  { id: 6, d: 'M 0 70 Q 50 88 100 75', delay: 1.8  },
-  { id: 7, d: 'M 0 70 Q 48 92 100 88', delay: 2.2  },
+  { id: 2, d: 'M 0 70 Q 45 70 100 50', delay: 1.5  }, 
+  { id: 3, d: 'M 0 70 Q 42 10 100 38', delay: 3.0  },
+  { id: 4, d: 'M 0 70 Q 38 48 100 22', delay: 0.8  },
+  { id: 5, d: 'M 0 70 Q 35 35 100 8',  delay: 2.2  },
+  { id: 6, d: 'M 0 70 Q 50 88 100 75', delay: 3.8  },
+  { id: 7, d: 'M 0 70 Q 48 92 100 88', delay: 4.5  },
 ]
 
 export default function FAQ() {
   const [active, setActive] = useState(null)
 
   return (
-    <section className="faq-section">
-
-      <img src="/src/assets/globe.png" alt="" className="faq-globe" />
+    <section className={styles['faq-section']} id="faq">
+      <img src="/src/assets/globe.png" alt="" className={styles['faq-globe']} />
 
       <svg
-        className="faq-arrows-svg"
+        className={styles['faq-arrows-svg']}
         viewBox="0 0 100 100"
         preserveAspectRatio="none"
         xmlns="http://www.w3.org/2000/svg"
@@ -61,11 +59,12 @@ export default function FAQ() {
             strokeDasharray="200"
             strokeDashoffset="200"
           >
+            {}
             <animate
               attributeName="stroke-dashoffset"
               from="200"
               to="0"
-              dur="2.8s"
+              dur="6.0s"
               begin={`${a.delay}s`}
               repeatCount="indefinite"
               calcMode="linear"
@@ -74,7 +73,7 @@ export default function FAQ() {
               attributeName="opacity"
               values="0;1;1;0"
               keyTimes="0;0.04;0.88;1"
-              dur="2.8s"
+              dur="6.0s"
               begin={`${a.delay}s`}
               repeatCount="indefinite"
             />
@@ -82,24 +81,31 @@ export default function FAQ() {
         ))}
       </svg>
 
-      <div className="providers-header">
-        <span className="providers-tag">FAQ</span>
-        <h2 className="providers-title">STILL HAVE QUESTIONS?</h2>
+      <div className={styles['faq-header']}>
+        <span className={styles['faq-tag']}>FAQ</span>
+        <h2 className={styles['faq-title']}>STILL HAVE QUESTIONS?</h2>
       </div>
 
-      <div className="faq-container">
+      <ul className={styles['faq-container']}>
         {faqData.map((item, i) => (
-          <div
+          <li
             key={i}
-            className={`faq-item ${active === i ? 'active' : ''}`}
+            className={`${styles['faq-item']} ${active === i ? styles.active : ''}`}
             onClick={() => setActive(active === i ? null : i)}
           >
-            <div className="faq-question">{item.q}</div>
-            <div className="faq-answer">{item.a}</div>
-          </div>
+            <h3>
+              <button 
+                className={styles['faq-question']}
+                aria-expanded={active === i}
+                onClick={(e) => e.preventDefault()}
+              >
+                {item.q}
+              </button>
+            </h3>
+            <p className={styles['faq-answer']}>{item.a}</p>
+          </li>
         ))}
-      </div>
-
+      </ul>
     </section>
   )
 }

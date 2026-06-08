@@ -1,0 +1,175 @@
+.hero {
+  min-height: 100vh;
+  padding-top: 70px; 
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 48px;
+  padding-left: 56px;
+  padding-right: 56px;
+  background: var(--ink);
+}
+
+/* ── Левая часть ── */
+.hero-left {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.hero-title {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.hw-line {
+  display: block;
+  font-family: var(--font-d);
+  font-size: clamp(80px, 15vw, 240px);
+  line-height: 0.88;
+  letter-spacing: -1px;
+  color: var(--white);
+  -webkit-clip-path: inset(0 100% 0 0);
+  clip-path: inset(0 100% 0 0);
+  /* префиксы переходов для Safari и Firefox */
+  -webkit-transition: -webkit-clip-path 0.7s cubic-bezier(0.77, 0, 0.18, 1);
+  -moz-transition: clip-path 0.7s cubic-bezier(0.77, 0, 0.18, 1);
+  transition: clip-path 0.7s cubic-bezier(0.77, 0, 0.18, 1);
+}
+
+.hw-line.visible {
+  -webkit-clip-path: inset(0 0% 0 0);
+  clip-path: inset(0 0% 0 0);
+}
+
+.hero-desc {
+  font-size: clamp(14px, 1.5vw, 15px);
+  color: rgb(192, 192, 192);
+  line-height: 1.7;
+  font-weight: 500;
+  max-width: 400px;
+}
+
+/* ── Правая часть ── */
+.hero-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 24px;
+  min-width: 0; 
+}
+
+.hero-dash {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow:
+    0 0 0 1px rgba(141,38,69,0.2),
+    0 16px 48px rgba(0,0,0,0.6),
+    0 0 60px rgba(141,38,69,0.1);
+}
+
+/* ── Иконка + кнопка ── */
+.hero-bottom {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  width: 100%;
+  justify-content: flex-end;
+}
+
+.env-wrap {
+  width: clamp(40px, 5vw, 72px);
+  filter: drop-shadow(0 10px 20px rgba(0,0,0,0.12));
+  animation: envRock 4s ease-in-out infinite;
+  transform-origin: center bottom;
+  flex-shrink: 0;
+}
+
+@keyframes envRock {
+  0%   { transform: rotate(-8deg); }
+  50%  { transform: rotate(8deg);  }
+  100% { transform: rotate(-8deg); }
+}
+
+.hero-btn {
+  background: var(--bordo);
+  color: var(--white);
+  border: none;
+  padding: 12px 28px;
+  border-radius: 100px;
+  font-family: var(--font-b);
+  font-size: clamp(14px, 1.5vw, 16px);
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 0.3px;
+  transition: opacity 0.2s, transform 0.2s;
+  white-space: nowrap;
+  -webkit-user-select: none;
+  -moz-user-select: none; /* запрет выделения в Firefox */
+  user-select: none;
+}
+
+.hero-btn:hover {
+  opacity: 0.85;
+  transform: translateY(-2px);
+}
+
+/* ── Tablet (481px - 1024px) ── */
+@media (min-width: 481px) and (max-width: 1024px) {
+  .hero {
+    padding-left: 32px;
+    padding-right: 32px;
+    gap: 32px;
+  }
+
+  .hw-line {
+    font-size: clamp(40px, 6vw, 64px); 
+  }
+
+  .hero-desc {
+    font-size: 15px;
+  }
+
+  .hero-btn {
+    font-size: 16px;
+  }
+}
+
+/* ── Mobile (320px - 480px) ── */
+@media (max-width: 480px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 70px 16px 40px; 
+    gap: 32px;
+    min-height: auto;
+  }
+
+  .hw-line {
+    font-size: clamp(32px, 12vw, 54px); 
+  }
+
+  .hero-desc {
+    font-size: 14px;
+    max-width: 100%;
+  }
+
+  .hero-right {
+    align-items: stretch;
+  }
+
+  .env-wrap {
+    display: none; /* на очень маленьких экранах иконка мешает */
+  }
+
+  .hero-bottom {
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .hero-btn {
+    font-size: 15px;
+    padding: 10px 24px;
+  }
+}

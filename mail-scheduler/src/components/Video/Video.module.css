@@ -1,26 +1,21 @@
 .htu {
   background: var(--dark);
-  padding: 150px 56px;
+  padding: 120px 56px;
   position: relative;
   width: 100%;
-  clear: both; 
-  margin: 0; 
 }
 
 .htu::before {
   content: '';
   position: absolute;
-  top: 1100px;
+  top: 0;
   right: -220px;
   width: 1400px;
   height: 700px;
-  background: radial-gradient(
-    ellipse 60% 50% at 70% 20%,
-    rgba(180, 40, 80, 0.7) 0%,
-    rgba(141, 38, 69, 0.35) 30%,
-    rgba(141, 38, 69, 0.1) 55%,
-    transparent 75%
-  );
+  background: radial-gradient(ellipse 60% 50% at 70% 20%,
+      rgba(180, 40, 80, 0.5) 0%,
+      rgba(141, 38, 69, 0.25) 30%,
+      transparent 70%);
   filter: blur(30px);
   pointer-events: none;
   z-index: 0;
@@ -28,22 +23,22 @@
 
 .htu-title {
   font-family: var(--font-d);
-  font-size: clamp(72px, 9vw, 120px);
+  font-size: clamp(32px, 3.5vw, 40px);
+  font-weight: 900;
   color: var(--white);
   letter-spacing: -0.5px;
   line-height: 1;
-  margin-bottom: 80px;
+  margin-bottom: 60px;
   position: relative;
   z-index: 1;
-  width: 100%;
 }
 
 .htu-body {
   position: relative;
   z-index: 1;
-  max-width: 1600px;
+  max-width: 900px;
   width: 100%;
-  margin-left: 600px;
+  margin: 0 auto;
 }
 
 .htu-video-wrapper {
@@ -64,7 +59,8 @@
   transition: all 0.3s ease;
   color: rgba(255, 255, 255, 0.5);
   font-family: var(--font-b);
-  font-size: 16px;
+  font-size: clamp(14px, 1.5vw, 16px);
+  font-weight: 600;
 }
 
 .htu-video-placeholder:hover {
@@ -73,61 +69,46 @@
 }
 
 .htu-play-icon {
-  width: 48px;
-  height: 48px;
+  width: clamp(40px, 5vw, 56px);
+  height: clamp(40px, 5vw, 56px);
 }
 
-@media (max-width: 1200px) {
-  .htu {
-    padding: 120px 40px;
-  }
-  
-  .htu-body {
-    margin-left: 300px;
-  }
-  
-  .htu-title {
-    margin-bottom: 60px;
-  }
-}
-
+/* ── Tablet: 768px ── */
 @media (max-width: 768px) {
   .htu {
     padding: 80px 24px;
   }
-  
+
   .htu-title {
-    font-size: clamp(48px, 12vw, 72px);
-    margin-bottom: 48px;
+    font-size: clamp(32px, 9vw, 48px);
+    margin-bottom: 40px;
     text-align: center;
   }
-  
-  .htu-body {
-    margin-left: 0;
-    width: 100%;
-  }
-  
+
   .htu-video-placeholder {
-    width: 100%;
-  }
-  
-  .htu-video-placeholder span {
-    font-size: 14px;
-  }
-  
-  .htu-play-icon {
-    width: 36px;
-    height: 36px;
+    border-radius: 16px;
   }
 }
 
-@media (max-width: 480px) {
+/* ── Small mobile: 320px ── */
+@media (max-width: 390px) {
   .htu {
-    padding: 60px 16px;
+    padding: 40px 16px;
   }
-  
+
   .htu-title {
-    font-size: clamp(36px, 10vw, 48px);
+    font-size: clamp(28px, 8vw, 36px);
     margin-bottom: 32px;
+  }
+
+  .htu-video-placeholder {
+    gap: 12px;
+    font-size: 14px;
+    border-radius: 12px;
+  }
+
+  .htu-play-icon {
+    width: 36px;
+    height: 36px;
   }
 }

@@ -1,54 +1,55 @@
 .pricing {
   background: var(--dark);
-  padding: 0 56px 120px;
+  padding: 0 clamp(20px, 4vw, 56px) clamp(60px, 8vw, 120px);
   display: flex;
   flex-direction: column;
-  gap: 40px;
+  gap: 32px; 
   position: relative;
   overflow: hidden;
 }
 
-/* Большой заголовок */
 .pricing-hero {
   position: relative;
-  height: 180px;
+  height: clamp(80px, 8vw, 120px); 
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  margin-top: 100px;
+  margin-top: 48px; 
 }
 
 .pricing-big-title {
   font-family: var(--font-d);
-  font-size: clamp(120px, 18vw, 220px);
+  font-size: clamp(36px, 6vw, 64px);
+  font-weight: 900;
   line-height: 1;
-  letter-spacing: -3px;
-  color: rgba(255,255,255,0.869);
+  letter-spacing: -2px;
+  color: rgba(255,255,255,0.85);
   user-select: none;
   pointer-events: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
 }
 
-/* ── Типы */
 .pricing-types {
   display: flex;
   gap: 8px;
   position: relative;
   z-index: 2;
-  padding-top: 24px;
 }
 
 .pricing-type-btn {
   background: rgba(255,255,255,0.05);
   border: 1px solid rgba(255,255,255,0.1);
   border-radius: 100px;
-  padding: 10px 28px;
+  padding: 6px 20px; 
   font-family: var(--font-b);
-  font-size: 34px;
+  font-size: clamp(12px, 1.4vmin, 14px); 
   font-weight: 700;
   color: rgba(255,255,255,0.4);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all 0.2s ease;
 }
 
 .pricing-type-btn.active {
@@ -62,7 +63,7 @@
   color: rgba(255,255,255,0.8);
 }
 
-/* Выбор объёма */
+/* Выбор объема */
 .pricing-volumes {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -71,16 +72,19 @@
 
 .pricing-vol-btn {
   position: relative;
-  padding: 20px 32px;
+  padding: 12px 20px; 
   background: rgba(255,255,255,0.04);
   border: 1px solid rgba(255,255,255,0.08);
   border-radius: 100px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all 0.2s ease;
+   -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
 }
 
 .pricing-vol-btn.active {
@@ -95,20 +99,16 @@
 
 .pricing-vol-num {
   font-family: var(--font-d);
-  font-size: 56px;
-  letter-spacing: -1px;
+  font-size: clamp(20px, 2.5vw, 30px); 
+  font-weight: 900;
+  letter-spacing: -0.5px;
   color: rgba(255,255,255,0.9);
   line-height: 1;
-  transition: color 0.2s;
-}
-
-.pricing-vol-btn.active .pricing-vol-num {
-  color: #fff;
 }
 
 .pricing-vol-label {
   font-family: var(--font-b);
-  font-size: 11px;
+  font-size: 8px;
   font-weight: 700;
   letter-spacing: 0.5px;
   color: rgba(255,255,255,0.3);
@@ -117,83 +117,83 @@
 
 .pricing-popular {
   position: absolute;
-  top: -10px;
+  top: -8px;
   left: 50%;
   transform: translateX(-50%);
   background: var(--bordo);
   color: #fff;
   font-family: var(--font-b);
-  font-size: 12px;
+  font-size: 8px;
   font-weight: 800;
   letter-spacing: 1px;
   text-transform: uppercase;
-  padding: 3px 10px;
+  padding: 2px 6px;
   border-radius: 100px;
   white-space: nowrap;
 }
 
-/* Основная карточка */
+/* Главная карточка */
 .pricing-card {
   display: grid;
   grid-template-columns: 1fr 1.3fr;
   background: rgba(255,255,255,0.04);
   border: 1px solid rgba(255,255,255,0.08);
-  border-radius: 24px;
+  border-radius: 20px; /* Уменьшили с 24px */
   overflow: hidden;
   backdrop-filter: blur(20px);
 }
 
-/* Левая часть */
 .pricing-left {
-  padding: 48px;
+  padding: clamp(20px, 3.5vw, 40px); 
   border-right: 1px solid rgba(255,255,255,0.08);
   display: flex;
   flex-direction: column;
-  gap: 32px;
+  gap: 24px; 
 }
 
 .pricing-price {
   display: flex;
   align-items: flex-end;
-  gap: 8px;
+  gap: 6px;
 }
 
 .pricing-amount {
   font-family: var(--font-d);
-  font-size: 88px;
+  font-size: clamp(32px, 4.5vw, 52px); 
+  font-weight: 900;
   line-height: 1;
-  letter-spacing: -3px;
+  letter-spacing: -2px;
   color: #fff;
 }
 
 .pricing-period {
-  font-size: 18px;
+  font-size: 13px; 
   font-weight: 600;
   color: rgba(255,255,255,0.3);
-  margin-bottom: 14px;
+  margin-bottom: 6px;
 }
 
 .pricing-features-title {
-  font-size: 28px;
+  font-size: 10px;
   font-weight: 800;
   letter-spacing: 1.5px;
   text-transform: uppercase;
   color: rgba(255,255,255,0.3);
-  margin-bottom: 16px;
+  margin-bottom: 12px;
 }
 
 .pricing-features ul {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 10px;
 }
 
 .pricing-features li {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
-  font-size: 24px;
+  gap: 8px;
+  font-size: 13px; 
   color: rgba(255,255,255,0.65);
   font-weight: 500;
   line-height: 1.5;
@@ -209,15 +209,15 @@
   background: var(--bordo);
   color: #fff;
   border: none;
-  padding: 20px 48px;
+  padding: 10px 28px; 
   border-radius: 100px;
   font-family: var(--font-b);
-  font-size: 24px;
+  font-size: clamp(12px, 1.4vmin, 14px); 
   font-weight: 800;
   cursor: pointer;
   width: fit-content;
-  transition: opacity 0.2s, transform 0.2s;
-  margin-top: 100px;
+  transition: opacity 0.2s, transform 0.2s ease;
+  margin-top: auto;
 }
 
 .pricing-cta:hover {
@@ -225,16 +225,16 @@
   transform: translateY(-2px);
 }
 
-/* Правая часть */
+/* Правая часть (график) */
 .pricing-right {
-  padding: 48px;
+  padding: clamp(20px, 3.5vw, 40px);
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 16px;
 }
 
 .pricing-pattern-label {
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 800;
   letter-spacing: 1.5px;
   text-transform: uppercase;
@@ -244,23 +244,23 @@
 .pricing-patterns {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 }
 
 .pricing-pattern-btn {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 14px 18px;
+  gap: 10px;
+  padding: 10px 14px; 
   background: rgba(255,255,255,0.03);
   border: 1px solid rgba(255,255,255,0.08);
-  border-radius: 12px;
+  border-radius: 10px;
   font-family: var(--font-b);
-  font-size: 14px;
+  font-size: 12px; 
   font-weight: 700;
   color: rgba(255,255,255,0.4);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all 0.2s ease;
   text-transform: capitalize;
 }
 
@@ -271,12 +271,12 @@
 }
 
 .pricing-pattern-dot {
-  width: 10px;
-  height: 10px;
+  width: 6px; 
+  height: 6px;
   border-radius: 50%;
   border: 2px solid rgba(255,255,255,0.2);
   flex-shrink: 0;
-  transition: all 0.2s;
+  transition: all 0.2s ease;
 }
 
 .pricing-pattern-btn.active .pricing-pattern-dot {
@@ -286,25 +286,24 @@
 
 .pricing-pattern-meta {
   margin-left: auto;
-  font-size: 12px;
+  font-size: 10px;
   color: rgba(255,255,255,0.25);
   font-family: monospace;
 }
 
-/* График */
 .pricing-chart {
   background: rgba(0,0,0,0.3);
   border: 1px solid rgba(255,255,255,0.06);
-  border-radius: 16px;
-  padding: 24px;
+  border-radius: 12px;
+  padding: 16px;
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
 .pricing-chart-label {
-  font-size: 11px;
+  font-size: 9px; 
   font-weight: 700;
   color: rgba(255,255,255,0.25);
   letter-spacing: 0.3px;
@@ -329,75 +328,140 @@
 .pricing-chart-footer {
   display: flex;
   justify-content: space-between;
-  font-size: 11px;
+  font-size: 9px;
   font-weight: 700;
   color: rgba(255,255,255,0.2);
   font-family: monospace;
 }
 
-/* Mobile*/
-@media (max-width: 768px) {
-  .pricing {
-    padding: 0 24px 80px;
-  }
-
-  .pricing-hero {
-    height: 100px;
-    margin-top: 60px;
-  }
-
-  .pricing-big-title {
-    font-size: clamp(72px, 20vw, 120px);
-  }
-
-  .pricing-types {
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
+/* ── Tablet (481px - 1024px) ── */
+@media (max-width: 1024px) {
   .pricing-type-btn {
-    font-size: 18px;
-    padding: 8px 20px;
+    padding: 5px 14px;
+    font-size: 12px;
   }
 
   .pricing-volumes {
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+
+  .pricing-vol-btn {
+    padding: 8px 10px;
   }
 
   .pricing-vol-num {
-    font-size: 36px;
+    font-size: 18px; 
+  }
+
+  .pricing-vol-label {
+    font-size: 8px;
   }
 
   .pricing-card {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1.2fr; 
+  }
+
+  .pricing-left {
+    border-right: 1px solid rgba(255,255,255,0.08);
+    border-bottom: none;
+    padding: 20px;
+  }
+
+  .pricing-right {
+    padding: 20px;
+  }
+
+  .pricing-cta {
+    margin-top: 16px;
+  }
+}
+
+/* ── Mobile (320px - 480px) ── */
+@media (max-width: 480px) {
+  .pricing {
+    padding: 0 16px 60px;
+  }
+
+  .pricing-hero {
+    height: 70px;
+    margin-top: 32px;
+  }
+
+  .pricing-big-title {
+    font-size: 28px;
+  }
+
+  .pricing-type-btn {
+    padding: 5px 12px;
+    font-size: 11px;
+  }
+
+  .pricing-volumes {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .pricing-vol-btn {
+    padding: 8px 10px;
+    border-radius: 80px;
+  }
+
+  .pricing-vol-num {
+    font-size: 16px; 
+  }
+
+  .pricing-vol-label {
+    font-size: 7px;
+  }
+
+  .pricing-popular {
+    font-size: 7px;
+    padding: 1px 5px;
+    top: -8px;
+  }
+
+  .pricing-card {
+    grid-template-columns: 1fr; /* 1 колонка на мобильном */
   }
 
   .pricing-left {
     border-right: none;
     border-bottom: 1px solid rgba(255,255,255,0.08);
-    padding: 32px 24px;
-  }
-
-  .pricing-amount {
-    font-size: 64px;
-  }
-
-  .pricing-features li {
-    font-size: 16px;
-  }
-
-  .pricing-features-title {
-    font-size: 18px;
-  }
-
-  .pricing-cta {
-    font-size: 16px;
-    padding: 14px 32px;
-    margin-top: 24px;
+    padding: 20px 16px;
   }
 
   .pricing-right {
-    padding: 32px 24px;
+    padding: 20px 16px;
+  }
+
+  .pricing-amount {
+    font-size: 32px; 
+  }
+
+  .pricing-features li {
+    font-size: 12px;
+  }
+
+  .pricing-cta {
+    width: 100%;
+    text-align: center;
+    font-size: 13px;
+    padding: 10px 24px;
+  }
+
+  .pricing-pattern-btn {
+    font-size: 11px;
+    padding: 8px 12px;
+  }
+}
+
+@media (max-width: 390px) {
+  .pricing-vol-btn {
+    padding: 6px 8px;
+  }
+
+  .pricing-vol-num {
+    font-size: 14px;
   }
 }

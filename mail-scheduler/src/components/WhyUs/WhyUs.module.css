@@ -1,0 +1,254 @@
+.whyus {
+  background: var(--ink);
+  padding: clamp(60px, 8vw, 120px) clamp(20px, 4vw, 56px) clamp(40px, 5vw, 60px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(40px, 6vw, 72px);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Декоративные свечения */
+.whyus::before {
+  content: '';
+  position: absolute;
+  top: -100px;
+  left: -100px;
+  width: 1200px;
+  height: 800px;
+  background: radial-gradient(
+    ellipse 55% 45% at 30% 25%,
+    rgba(180,40,80,0.4) 0%,
+    rgba(141,38,69,0.15) 40%,
+    transparent 70%
+  );
+  filter: blur(25px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.whyus-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  position: relative;
+  z-index: 1;
+}
+
+.whyus-tag {
+  font-family: var(--font-b);
+  font-size: clamp(10px, 1.2vmin, 12px); 
+  font-weight: 800;
+  letter-spacing: 2.5px;
+  color: var(--bordo);
+  text-transform: uppercase;
+}
+
+.whyus-title {
+  font-family: var(--font-b);
+  font-size: clamp(24px, 3.5vw, 40px); 
+  font-weight: 800;
+  color: var(--white);
+  line-height: 1.1;
+  letter-spacing: -1px;
+  text-align: right;
+}
+
+/* Статистика */
+.whyus-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  padding: 32px 0;
+  position: relative;
+  z-index: 1;
+  list-style: none;
+}
+
+.whyus-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.whyus-stat-num {
+  font-family: var(--font-b);
+  font-size: clamp(28px, 3vw, 56px);
+  font-weight: 900;
+  color: var(--white);
+  letter-spacing: -1px;
+  line-height: 1;
+}
+
+.whyus-stat-label {
+  font-size: 12px;
+  color: rgb(192,192,192);
+  font-weight: 500;
+  text-align: center;
+  line-height: 1.4;
+}
+
+/* Карточка с фичами */
+.whyus-box {
+  background: rgba(255,255,255,0.04); 
+  border: 1px solid rgba(141,38,69,0.2);
+  border-radius: 24px; 
+  padding: clamp(24px, 4vw, 48px);
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+  backdrop-filter: blur(10px);
+}
+
+.whyus-box-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(24px, 4vw, 48px);
+  text-align: left;
+  list-style: none;
+}
+
+.whyus-feature {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.whyus-feature-title {
+  font-family: var(--font-b);
+  font-size: clamp(16px, 2vmin, 20px);
+  font-weight: 800;
+  color: var(--white);
+  letter-spacing: -0.2px;
+  line-height: 1.3;
+}
+
+.whyus-feature-desc {
+  font-size: 14px;
+  color: rgba(255,255,255,0.5);
+  line-height: 1.7;
+  font-weight: 400;
+}
+
+.whyus-box-footer {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 8px;
+}
+
+.whyus-btn {
+  background: transparent;
+  color: var(--bordo);
+  border: 1.5px solid var(--bordo);
+  padding: 10px 24px;
+  border-radius: 100px;
+  font-family: var(--font-b);
+  font-size: clamp(14px, 1.6vmin, 16px); /* Было 34px! */
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.whyus-btn:hover {
+  background: var(--bordo);
+  color: var(--white);
+  transform: translateY(-2px);
+}
+
+/* ── Tablet (481px - 1024px) ── */
+@media (max-width: 1024px) {
+  .whyus-stats {
+    gap: 12px;
+    padding: 24px 0;
+  }
+
+  .whyus-stat-num {
+    font-size: 36px;
+  }
+
+  .whyus-stat-label {
+    font-size: 11px;
+  }
+
+  .whyus-box {
+    padding: 28px 24px;
+  }
+
+  .whyus-box-grid {
+    gap: 24px;
+  }
+
+  .whyus-feature-title {
+    font-size: 18px;
+  }
+
+  .whyus-feature-desc {
+    font-size: 14px;
+  }
+}
+
+/* ── Mobile (320px - 480px) ── */
+@media (max-width: 480px) {
+  .whyus-header {
+    align-items: flex-start;
+  }
+
+  .whyus-title {
+    text-align: left;
+  }
+
+  .whyus-stats {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    padding: 20px 0;
+  }
+
+  .whyus-stat {
+    gap: 6px;
+  }
+
+  .whyus-stat-num {
+    font-size: 24px;
+    letter-spacing: -0.5px;
+  }
+
+  .whyus-stat-label {
+    font-size: 10px;
+    line-height: 1.3;
+  }
+
+  .whyus-box {
+    padding: 24px 20px;
+  }
+
+  .whyus-box-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .whyus-feature-title {
+    font-size: 17px;
+  }
+
+  .whyus-feature-desc {
+    font-size: 14px;
+  }
+
+  .whyus-box-footer {
+    justify-content: center;
+  }
+
+  .whyus-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}

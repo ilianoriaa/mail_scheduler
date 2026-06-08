@@ -1,12 +1,12 @@
 .cta-section {
   position: relative;
-  height: 90vh;
+  min-height: 80vh;
   background: var(--dark);
   display: flex;
-  align-items: flex-start;      
+  align-items: center; 
   justify-content: center;
   overflow: hidden;
-  padding-top: 220px;           
+  padding: clamp(60px, 10vw, 120px) clamp(20px, 4vw, 56px);
 }
 
 .cta-canvas {
@@ -24,13 +24,13 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 34px;
-  pointer-events: none;
+  gap: 24px; 
+  pointer-events: none; 
 }
 
 .cta-tag {
   font-family: var(--font-b);
-  font-size: 11px;
+  font-size: clamp(10px, 1.2vmin, 12px); 
   font-weight: 800;
   letter-spacing: 2.5px;
   color: var(--bordo);
@@ -39,15 +39,15 @@
 
 .cta-title {
   font-family: var(--font-d);
-  font-size: clamp(80px, 12vw, 160px);
-  line-height: 0.9;
+  font-size: clamp(32px, 5.5vw, 48px); 
+  line-height: 1;
   letter-spacing: -2px;
   color: #ffffff;
 }
 
 .cta-sub {
   font-family: var(--font-b);
-  font-size: 18px;
+  font-size: 14px; /* Было 18px */
   color: rgba(255,255,255,0.6);
   font-weight: 500;
   max-width: 400px;
@@ -55,17 +55,17 @@
 }
 
 .cta-btn {
-  pointer-events: all;
+  pointer-events: all; /*  клик по кнопке */
   background: var(--cream);
   color: var(--bordo);
   border: none;
-  padding: 18px 48px;
+  padding: 12px 36px; 
   border-radius: 100px;
   font-family: var(--font-b);
-  font-size: 16px;
+  font-size: clamp(14px, 1.6vmin, 16px);
   font-weight: 800;
   cursor: pointer;
-  transition: transform 0.2s, opacity 0.2s;
+  transition: transform 0.2s, opacity 0.2s ease;
   margin-top: 8px;
 }
 
@@ -74,28 +74,27 @@
   opacity: 0.92;
 }
 
-/*  Mob */
+/* ── Mobile & Tablet  ── */
 @media (max-width: 768px) {
   .cta-section {
-    height: auto;
-    min-height: 100vh;
+    min-height: 60vh;
     padding: 80px 24px;
-    display: none;
+  }
+
+  .cta-content {
+    gap: 20px;
   }
 
   .cta-title {
-    font-size: clamp(56px, 16vw, 96px);
-    display: none;
+    font-size: clamp(28px, 6vw, 36px);
   }
 
   .cta-sub {
-    font-size: 15px;
-    display: none;
+    font-size: 13px;
   }
 
   .cta-btn {
-    font-size: 15px;
-    padding: 14px 36px;
-    display: none;
+    font-size: 14px;
+    padding: 10px 28px;
   }
 }
